@@ -1,283 +1,78 @@
+from pathlib import Path
+import zipfile
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bharat Grover | Java Developer</title>
+base = Path("/mnt/data/bharat_about_page")
+html_path = base / "index.html"
+html = html_path.read_text(encoding="utf-8")
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #0d1117;
-    color: #e6edf3;
-    font-family: "Segoe UI", Arial, sans-serif;
-    line-height: 1.7;
-}
-
-.container {
-    max-width: 950px;
-    margin: auto;
-    padding: 50px 25px;
-}
-
-.hero {
-    text-align: center;
-    padding: 45px 20px;
-    background: linear-gradient(145deg, #161b22, #101a2c);
-    border: 1px solid #30363d;
-    border-radius: 20px;
-}
-
-.avatar {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    border: 4px solid #58a6ff;
-    object-fit: cover;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-size: 38px;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #58a6ff;
-    font-size: 19px;
-}
-
-.description {
-    color: #9da7b3;
-    max-width: 600px;
-    margin: 20px auto;
-}
-
-.buttons {
-    margin-top: 25px;
-}
-
-.btn {
-    display: inline-block;
-    text-decoration: none;
-    padding: 10px 22px;
-    margin: 5px;
-    border-radius: 8px;
-    background: #238636;
-    color: white;
-    font-weight: 600;
-}
-
-.btn.secondary {
-    background: #21262d;
-    border: 1px solid #30363d;
-}
-
-.section {
-    margin-top: 35px;
-    padding: 28px;
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 15px;
-}
-
-h2 {
-    color: #58a6ff;
-    margin-bottom: 18px;
-}
-
-.skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.skill {
-    padding: 7px 15px;
-    background: #21262d;
-    border: 1px solid #30363d;
-    border-radius: 8px;
-    color: #79c0ff;
-}
-
-.card {
-    border-left: 3px solid #58a6ff;
-    padding-left: 18px;
-    margin: 20px 0;
-}
-
-.card h3 {
-    color: #e6edf3;
-}
-
-.card p {
-    color: #9da7b3;
-}
-
-.stats {
-    width: 100%;
-    max-width: 100%;
-    margin: 12px 0;
-    border-radius: 10px;
-}
-
-.footer {
-    text-align: center;
-    color: #8b949e;
-    margin-top: 40px;
-    padding: 25px;
-}
-
-@media (max-width: 600px) {
-    .container {
-        padding: 25px 15px;
+# Add project styling before media query
+html = html.replace(
+'''    .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }''',
+'''    .projects { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .project-card {
+      position:relative; overflow:hidden; min-height:235px;
+      background:linear-gradient(145deg,#14243a,#0d1625);
+      border:1px solid #2b3b55; border-radius:16px; padding:24px;
+      transition:transform .2s,border-color .2s;
     }
-
-    h1 {
-        font-size: 29px;
+    .project-card:hover { transform:translateY(-4px); border-color:#6caaff; }
+    .project-top { display:flex; justify-content:space-between; align-items:center; }
+    .project-icon {
+      width:45px; height:45px; display:grid; place-items:center;
+      border-radius:12px; background:#1d3553; color:#75b5ff; font-size:22px;
     }
-
-    .hero {
-        padding: 30px 15px;
-    }
-
-    .section {
-        padding: 20px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <header class="hero">
-
-        <img
-            src="https://github.com/BharatGrover85.png"
-            alt="Bharat Grover Profile Photo"
-            class="avatar"
-        >
-
-        <h1>Bharat Grover</h1>
-
-        <p class="subtitle">
-            Java Developer | Aspiring Software Engineer
-        </p>
-
-        <p class="description">
-            Learning, coding, solving problems, and building
-            my way towards becoming a skilled Software Engineer.
-            Focused on Java, DSA, and Backend Development.
-        </p>
-
-        <div class="buttons">
-            <a href="https://github.com/BharatGrover85"
-               class="btn">GitHub Profile</a>
-
-            <a href="https://github.com/BharatGrover85/JavaDev"
-               class="btn secondary">My Coding Journey</a>
+    .live { color:#8df0b4; font-size:11px; border:1px solid #28543d; background:#10271d; border-radius:20px; padding:4px 9px; }
+    .project-card h3 { font-size:20px; margin:19px 0 7px; }
+    .project-card p { color:var(--muted); font-size:13px; max-width:360px; }
+    .project-link { display:inline-block; margin-top:17px; color:var(--cyan); font-size:13px; font-weight:700; }
+    .project-link:hover { color:white; }
+    .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }'''
+)
+html = html.replace(
+'''      .two-col { grid-template-columns:1fr; }
+      .stats-grid''',
+'''      .two-col { grid-template-columns:1fr; }
+      .projects { grid-template-columns:1fr; }
+      .stats-grid'''
+)
+html = html.replace(
+'''      <section>
+        <div class="section-head">
+          <h2>Journey & Credentials</h2>''',
+'''      <section id="projects">
+        <div class="section-head">
+          <h2>Live Projects</h2>
+          <p class="small">Real-world software · Dormsoft</p>
         </div>
-
-    </header>
-
-    <section class="section">
-
-        <h2>👨‍💻 About Me</h2>
-
-        <p>
-            I'm a passionate learner who believes in understanding
-            concepts deeply rather than just memorizing code.
-        </p>
-
-        <p style="margin-top:15px">
-            Currently strengthening my Java fundamentals,
-            Data Structures & Algorithms, and development skills
-            through consistent practice and hands-on projects.
-        </p>
-
-        <p style="margin-top:15px">
-            My goal is to build real-world applications,
-            improve my problem-solving abilities, and grow
-            into a capable Software Engineer.
-        </p>
-
-    </section>
-
-    <section class="section">
-
-        <h2>⚡ Technologies & Learning</h2>
-
-        <div class="skills">
-            <span class="skill">Java</span>
-            <span class="skill">OOP</span>
-            <span class="skill">DSA</span>
-            <span class="skill">Problem Solving</span>
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">Backend Development</span>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon">🏨</div>
+              <span class="live">● LIVE</span>
+            </div>
+            <h3>Hotel Booking Software</h3>
+            <p>A live software project designed around hotel booking workflows and practical hospitality needs.</p>
+            <a class="project-link" href="https://dormsoft.com/" target="_blank" rel="noopener">Visit Dormsoft ↗</a>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <div class="project-icon">🛏️</div>
+              <span class="live">● LIVE</span>
+            </div>
+            <h3>Room Booking Software</h3>
+            <p>A real-world room booking solution focused on managing reservations and room availability.</p>
+            <a class="project-link" href="https://dormsoft.com/" target="_blank" rel="noopener">Visit Dormsoft ↗</a>
+          </article>
         </div>
+      </section>
 
-    </section>
-
-    <section class="section">
-
-        <h2>🎓 Education & Certification</h2>
-
-        <div class="card">
-            <h3>M.M. College, Fatehabad</h3>
-            <p>Education | 2023 – 2026</p>
-        </div>
-
-        <div class="card">
-            <h3>Algo Only Bootcamp</h3>
-            <p>The Future University</p>
-            <p>Certification | October 2025</p>
-        </div>
-
-    </section>
-
-    <section class="section">
-
-        <h2>📊 GitHub Statistics</h2>
-
-        <img
-            class="stats"
-            src="https://github-readme-stats.vercel.app/api?username=BharatGrover85&show_icons=true&theme=github_dark&hide_border=true"
-            alt="GitHub Statistics"
-        >
-
-        <img
-            class="stats"
-            src="https://github-readme-stats.vercel.app/api/top-langs/?username=BharatGrover85&layout=compact&theme=github_dark&hide_border=true"
-            alt="Most Used Languages"
-        >
-
-        <img
-            class="stats"
-            src="https://streak-stats.demolab.com?user=BharatGrover85&theme=github-dark-blue&hide_border=true"
-            alt="GitHub Coding Streak"
-        >
-
-    </section>
-
-    <footer class="footer">
-
-        <p>Keep Learning. Keep Building. Keep Growing. 🚀</p>
-
-        <p>© 2026 Bharat Grover</p>
-
-    </footer>
-
-</div>
-
-</body>
-</html>
+      <section>
+        <div class="section-head">
+          <h2>Journey & Credentials</h2>'''
+)
+html_path.write_text(html, encoding="utf-8")
+zip_path = "/mnt/data/Bharat_Grover_Professional_About_Page.zip"
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(html_path, "index.html")
+    z.write(base / "certificate.png", "certificate.png")
+print("Updated portfolio and ZIP:", zip_path)
