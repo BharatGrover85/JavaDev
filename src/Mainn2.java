@@ -2,6 +2,10 @@ class Product{
     String name;
     double price;
     int qty;
+
+    double CalculateTotal(){
+        return price*qty;
+    }
 }
 
 
@@ -19,5 +23,7 @@ public class Mainn2 {
         System.out.println("Product Qty: "+p1.qty);
         System.out.println("Net Amount: "+totalAmount);
         System.out.println("------------------------");
+
+        System.out.println(p1.CalculateTotal());
     }
 }
