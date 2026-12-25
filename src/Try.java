@@ -66,5 +66,22 @@ public class Try {
         System.out.println(i20.model);
         System.out.println(i20.color);
         System.out.println(i20.price);
+
+
+        // Third Student Object
+        Student s4 = new Student();
+
+
+        System.out.println("----------------------------");
+        s4.name = "Bharat Grover's Farm House";
+        s4.age =23;
+        s4.rollNumber =1;
+        s4.marks =85;
+
+        s4.displayDetails();
+        System.out.println("----------------------------");
+
+
     }
+
 }
